@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Өсімдік Ойыны | Plant Grow</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #e8f5e9; text-align: center; margin: 0; padding: 20px; }
+        #plant-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; padding: 20px; }
+        .hidden { display: none; }
+        
+        /* Модалка (Өсіру бөлмесі) */
+        #grow-modal { 
+            position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            background: white; padding: 25px; border-radius: 20px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 90%; max-width: 400px; z-index: 1000;
+        }
+        
+        /* Прогресс бар */
+        .progress-bar { width: 100%; height: 20px; background: #ddd; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        #growth-fill { height: 100%; background: #4caf50; width: 0%; transition: 0.5s; }
+        
+        /* Батырмалар */
+        button { cursor: pointer; transition: 0.3s; border: none; font-weight: bold; }
+        .lang-btn { padding: 8px 15px; margin: 5px; border-radius: 5px; background: #2e7d32; color: white; }
+        .action-btn { padding: 12px 20px; border-radius: 10px; color: white; margin: 5px; }
+        
+        #m-summary { font-size: 0.9em; color: #444; background: #f1f8e9; padding: 12px; border-radius: 8px; border-left: 5px solid #2e7d32; text-align: left; }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">Өсімдік өсіру ойыны</h1>
+    
+    <div style="margin-bottom: 20px;">
+        <button class="lang-btn" onclick="changeLang('kz')">Қазақша</button>
+        <button class="lang-btn" onclick="changeLang('en')">English</button>
+    </div>
+
+    <div id="plant-grid"></div>
+
+    <div id="grow-modal" class="hidden">
+        <h2 id="m-name">Өсімдік</h2>
+        
+        <p id="m-summary"></p> <div id="m-height-label" style="font-size: 1.2em; margin: 10px 0;">Бойы: 0 см</div>
+        
+        <div class="progress-bar"><div id="growth-fill"></div></div>
+        
+        <p>💧 <span id="lbl-water">Су деңгейі</span>: <span id="s-water">100%</span></p>
+        
+        <div style="display: flex; justify-content: center; gap: 10px;">
+            <button class="action-btn" style="background: #2196f3;" onclick="updateStat('water')">💧 <span id="btn-water-txt">Су құю</span></button>
+            <button class="action-btn" id="ai-btn" style="background: #ff9800;" onclick="askGemini()">🤖 ИИ ЕМДЕУ</button>
+        </div>
+        
+        <button onclick="closeModal()" style="margin-top: 20px; background: none; color: #888; text-decoration: underline;">❌ <span id="btn-close-txt">Жабу</span></button>
+        
+        <div id="ai-answer" style="margin-top:15px; font-style: italic; color: #2e7d32; font-size: 0.85em; min-height: 20px;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
